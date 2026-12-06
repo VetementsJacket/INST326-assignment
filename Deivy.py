@@ -43,3 +43,36 @@ def shuffle_answers(correct_answer, incorrect_answers):
 
     return answers
 
+
+def find_correct_index(shuffled_answers, correct_answer):
+    """
+    Finds and records the correct answer's position after shuffling.
+
+    It goes through the shuffled list of answers to find the position
+    of the correct answer. Then it returns the index of the correct
+    answer so that the game can compare the player's selected answer
+    with the correct answer.
+
+    Args:
+        shuffled_answers (list): A collection of shuffled answers.
+        correct_answer (str): The correct answer to the question.
+
+    Returns:
+        int: The index position of the correct answer in the shuffled list.
+
+    Raises:
+        ValueError: If the shuffled answers are not in list format or
+        the correct answer cannot be found in the shuffled list.
+
+    Primary Author:
+        Deivy Casso II
+    """
+
+    if not isinstance(shuffled_answers, list):
+        raise ValueError("Shuffled answers have to be a list.")
+
+    for index, answer in enumerate(shuffled_answers):
+        if answer == correct_answer:
+            return index
+
+    raise ValueError("Correct answer was not found in the shuffled list.")
