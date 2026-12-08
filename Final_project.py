@@ -1,5 +1,95 @@
 import random
 import json
+DIFFICULTIES = ["easy", "medium", "hard"]
+class Player:
+    """It represents the player and manages their progression throughout
+        the RPG game.
+    
+        It tracks the player's current difficulty tier and the health of
+        the boss they are fighting. Then processes the player's answers to
+        determine whether they should advance to another difficulty tier,
+        remain at their current tier, or move backward. Also determines
+        when the player has defeated the last boss.
+    
+        Attributes:
+            difficulty (str): The player's current difficulty tier
+                ("easy", "medium", or "hard").
+            boss_health (int): The remaining health of the current boss
+                (begins at 3).
+            status (str): The current game status ("playing" or "victory").
+    
+        Primary Author:
+            Hassen Said.
+        """
+    def __init__(self, starting_difficulty="easy"):
+        if starting_difficulty not in self.DIFFICULTIES:
+            raise ValueError("Invalid difficulty level.")
+        self.difficulty = starting_difficulty
+        self.boss_health = 3
+        self.status = "playing"
+
+    def update_player_progress(self, correct):
+        """Updates the player's progress after answering a question.
+        
+            Correct answers reduce the current boss's health by 1.
+            Incorrect answers drop the player down one difficulty tier
+            and reset the boss's health. Defeating a boss (health reaches
+            0) advances the player to the next difficulty tier, or activates a 
+            victory message if the player was already on the final tier.
+        
+        
+            Technique:
+                Control flow / state machine logic (if/elif branching
+                over a tiered list), list indexing with enumerate.
+        
+            Args:
+                correct (bool): Whether the player's answer was correct.
+        
+            Returns:
+                str: The updated game status, either "playing" or
+                    "victory".
+        
+            Side Effects:
+                Updates self.difficulty, self.boss_health, and
+                self.status. Prints progress messages to the terminal.
+        
+            Primary Author:
+                Hassen Said.
+        """
+        if not isinstance(correct, bool):
+                    raise ValueError("Correct must be True or False.")
+        
+        current_tier = self.DIFFICULTIES.index(self.difficulty)
+        
+        if correct:
+            self.boss_health -= 1
+            print("Correct! Boss takes 1 damage.")
+        
+            if self.boss_health == 0:
+                if current_tier == len(self.DIFFICULTIES) - 1:
+                    print("Congratulations! You defeated the final boss!")
+                    self.status = "victory"
+                    return self.status
+        
+                self.difficulty = self.DIFFICULTIES[current_tier + 1]
+                self.boss_health = 3
+                print(f"Boss defeated! Advancing to {self.difficulty}.")
+        else:
+            print("Incorrect answer!")
+        
+            if current_tier > 0:
+                self.difficulty = self.DIFFICULTIES[current_tier - 1]
+                print(f"Moving back to {self.difficulty}.")
+            else:
+                print("Already at the easiest difficulty.")
+        
+            self.boss_health = 3
+        
+        print(f"Difficulty: {self.difficulty}")
+        print(f"Boss Health: {self.boss_health}/3")
+        self.status = "playing"
+        return self.status
+
 
 class QuestionManager:
 
@@ -160,7 +250,156 @@ class QuestionManager:
         random.shuffle(answers)
 
         return answers
-        
+
+    def find_correct_index(shuffled_answers, correct_answer):
+        """
+    Finds and records the correct answer's position after shuffling.
+
+    It goes through the shuffled list of answers to find the position
+    of the correct answer. Then it returns the index of the correct
+    answer so that the game can compare the player's selected answer
+    with the correct answer.
+
+    Args:
+        shuffled_answers (list): A collection of shuffled answers.
+        correct_answer (str): The correct answer to the question.
+
+    Returns:
+        int: The index position of the correct answer in the shuffled list.
+
+    Raises:
+        ValueError: If the shuffled answers are not in list format or
+        the correct answer cannot be found in the shuffled list.
+
+    Primary Author:
+        Deivy Casso II
+    """
+
+        if not isinstance(shuffled_answers, list):
+            raise ValueError("Shuffled answers have to be a list.")
+
+        for index, answer in enumerate(shuffled_answers):
+            if answer == correct_answer:
+                return index
+
+        raise ValueError("Correct answer was not found in the shuffled list.")
+
+def display_question(question_number, question_text, shuffled_answers):
+    """Displays a question and its shuffled multiple-choice answers.
+
+    It formats and then prints the question text along with each answer choice
+    labeled with a letter (A, B, C, D) so the player can select one
+    from the terminal.
+
+    Technique(s):
+        String formatting with f-strings combined with enumerate().
+
+    Args:
+        question_number (int): The number of the question in the
+            current sequence, used for display purposes only.
+        question_text (str): The text of the question being asked.
+        shuffled_answers (list): The randomized list of answer choices.
+
+    Returns:
+        None.
+
+    Side Effects:
+        Prints the question and answer choices to the terminal.
+
+    Primary Author:
+        Mario Chacon.
+    """
+    print(f"\nQuestion {question_number}: {question_text}")
+    for index, answer in enumerate(shuffled_answers):
+        letter = chr(ord("A") + index)
+        print(f"  {letter}) {answer}")
+
+
+def get_player_choice(num_choices):
+    """Prompts the player to select an answer and validates their input.
+
+    It will ask the player to enter a letter corresponding to one
+    of the displayed answer choices until a valid selection is made.
+    Converts the validated letter into a zero-based index.
+
+    Args:
+        num_choices (int): The number of available answer choices that're to
+        the player.
+
+    Returns:
+        int: The zero based index of whatever answer the player's selected.
+
+    Side Effects:
+        Reads input from the terminal and prints error messages for
+        invalid entries.
+
+    Primary Author:
+        Rocco Lilli.
+    """
+    valid_letters = [chr(ord("A") + i) for i in range(num_choices)]
+
+    while True:
+        raw_choice = input(f"Enter your answer ({', '.join(valid_letters)}): ").strip().upper()
+        if raw_choice in valid_letters:
+            return valid_letters.index(raw_choice)
+        print(f"Invalid entry. Please type one of: {', '.join(valid_letters)}")
+
+QUESTION_BANK_FILE = "question_bank.json"
+
+
+def run_game():
+    """Runs the Argon Python RPG game loop from start to finish.
+
+    Loads and validates the question bank, then repeatedly selects a
+    question matching the player's current tier, displays it, checks
+    the player's answer, and updates the player's progress until the
+    player wins or exhausts the available questions at every tier.
+
+    Returns:
+        None.
+
+    Side Effects:
+        Reads from and prints to the terminal; reads the question bank
+        file from disk.
+
+    Primary Author:
+        Deivy Casso II.
+    """
+
+    qm = QuestionManager()
+    qm.load_questions(QUESTION_BANK_FILE)
+    qm.question_validator(qm.question_bank)
+
+    player = Player()
+
+    print("=== Welcome to Argon: The Python RPG ===")
+    print("Answer each question correctly to damage the boss.")
+    print("Answer incorrectly and you'll drop back a tier. Good luck!\n")
+
+    while not player.is_game_over():
+        filtered = qm.filter_questions(player.difficulty)
+        question = qm.select_random_question(filtered)
+
+        if question is None:
+            print(f"\nYou ran out of questions at the {player.difficulty} tier!")
+            print("Out of luck -- you must start again from the beginning.")
+            player = Player()
+            qm.question_history.clear()
+            continue
+
+        shuffled = qm.shuffle_answers(question["ans"], question["wrong"])
+        correct_index = qm.find_correct_index(shuffled, question["ans"])
+
+        display_question(question, shuffled)
+        choice_index = get_player_choice(len(shuffled))
+
+        player.update_player_progress(choice_index == correct_index)
+
+    print("\n=== Game Over: Victory! ===")
+
+
+if __name__ == "__main__":
+    run_game()
 
 
     
