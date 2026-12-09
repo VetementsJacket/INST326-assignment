@@ -460,5 +460,5 @@ def run_game(question_bank_file):
 
 
 if __name__ == "__main__":
-    bank_file = sys.argv[1] if len(sys.argv) > 1 else "question_bank.json-1"
+    bank_file = sys.argv[1] if len(sys.argv) > 1 else "question_bank-1.json"
     run_game(bank_file)
