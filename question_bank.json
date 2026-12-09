@@ -10,8 +10,8 @@
   {"id": 9, "question": "What does the keyword 'self' refer to in a method?", "diff": "medium", "category": "oop", "ans": "The current instance of the class", "wrong": ["The class itself", "A global variable", "The parent class"]},
   {"id": 10, "question": "Which exception is raised when dividing by zero?", "diff": "medium", "category": "errors", "ans": "ZeroDivisionError", "wrong": ["ValueError", "TypeError", "IndexError"]},
   {"id": 11, "question": "What is inheritance?", "diff": "hard", "category": "oop", "ans": "A class receiving properties from another class", "wrong": ["A syntax error", "A type of loop", "A built-in statement"]},
-  {"id": 12, "question": "What does the @staticmethod decorator do?", "diff": "hard", "category": "oop", "ans": "Defines a method that doesn't access instance or class state", "wrong": ["Deletes a method", "Runs a method automatically", "Makes a method private"]},
+  {"id": 12, "question": "What does the @staticmethod decorator do?", "diff": "hard", "category": "oop", "ans": "Defines a method that doesn't access instance or class state", "wrong": ["Deletes a method", "Runs a method automatically", "It makes a method private"]},
   {"id": 13, "question": "What is a generator in Python?", "diff": "hard", "category": "advanced", "ans": "A function that yields values lazily using 'yield'", "wrong": ["A class constructor", "A type of loop", "A built-in data type"]},
   {"id": 14, "question": "What does *args allow a function to accept?", "diff": "hard", "category": "advanced", "ans": "A variable number of positional arguments", "wrong": ["A single dictionary", "A fixed number of arguments", "Only keyword arguments"]},
-  {"id": 15, "question": "What is method overriding?", "diff": "hard", "category": "oop", "ans": "Redefining a parent class method in a subclass", "wrong": ["Calling a method twice", "Deleting a method", "Renaming a variable"]}
+  {"id": 15, "question": "What is method overriding?", "diff": "hard", "category": "oop", "ans": "Redefines a parent class method in a subclass", "wrong": ["It calls a method twice", "Deletes a method", "Renames a variable"]}
 ]
