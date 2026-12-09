@@ -1,0 +1,20 @@
+[
+  {"id": 1, "question": "What does return do?", "diff": "easy", "category": "basics", "ans": "Passes a value back", "wrong": ["Returns an error", "Prints a value", "Forms a loop"]},
+  {"id": 2, "question": "What does print(\"hello world\") display?", "diff": "easy", "category": "basics", "ans": "hello world", "wrong": ["Nothing", "An error", "hello_world"]},
+  {"id": 3, "question": "Which symbol starts a comment in Python?", "diff": "easy", "category": "basics", "ans": "#", "wrong": ["//", "--", "/*"]},
+  {"id": 4, "question": "What data type is the value True?", "diff": "easy", "category": "basics", "ans": "bool", "wrong": ["int", "str", "float"]},
+  {"id": 5, "question": "What is a variable?", "diff": "easy", "category": "basics", "ans": "A named location that stores a value", "wrong": ["A loop", "A function", "A module"]},
+  {"id": 6, "question": "Which keyword defines a function in Python?", "diff": "easy", "category": "basics", "ans": "def", "wrong": ["func", "function", "define"]},
+  {"id": 7, "question": "What does len([1, 2, 3]) return?", "diff": "medium", "category": "data structures", "ans": "3", "wrong": ["2", "1", "Error"]},
+  {"id": 8, "question": "What does the % operator do?", "diff": "medium", "category": "operators", "ans": "Returns the remainder of division", "wrong": ["Rounds a number", "Multiplies by 100", "Formats a string"]},
+  {"id": 9, "question": "What is the output type of a list comprehension?", "diff": "medium", "category": "data structures", "ans": "list", "wrong": ["tuple", "dict", "set"]},
+  {"id": 10, "question": "What does the keyword 'self' refer to in a method?", "diff": "medium", "category": "oop", "ans": "The current instance of the class", "wrong": ["The class itself", "A global variable", "The parent class"]},
+  {"id": 11, "question": "Which magic method is used most often in relation to classes?", "diff": "medium", "category": "oop", "ans": "__init__", "wrong": ["__add__", "__repr__", "__str__"]},
+  {"id": 12, "question": "Which exception is raised when dividing by zero?", "diff": "medium", "category": "errors", "ans": "ZeroDivisionError", "wrong": ["ValueError", "TypeError", "IndexError"]},
+  {"id": 13, "question": "What's inheritance?", "diff": "hard", "category": "oop", "ans": "A class receiving properties from another class", "wrong": ["A syntax error", "A type of loop", "A built-in statement"]},
+  {"id": 14, "question": "What does the @staticmethod decorator do?", "diff": "hard", "category": "oop", "ans": "Defines a method that doesn't access instance or class state", "wrong": ["Deletes a method", "Runs a method automatically", "It makes a method private"]},
+  {"id": 15, "question": "What is a generator in Python?", "diff": "hard", "category": "advanced", "ans": "A function that yields values lazily using 'yield'", "wrong": ["A class constructor", "A type of loop", "A built-in data type"]},
+  {"id": 16, "question": "What does *args allow a function to accept?", "diff": "hard", "category": "advanced", "ans": "A variable number of positional arguments", "wrong": ["A single dictionary", "A fixed number of arguments", "Only keyword arguments"]},
+  {"id": 17, "question": "What is method overriding?", "diff": "hard", "category": "oop", "ans": "Redefines a parent class method in a subclass", "wrong": ["It calls a method twice", "Deletes a method", "Renames a variable"]},
+  {"id": 18, "question": "What does the \"&\" do in sets", "diff": "hard", "category": "advanced", "ans": "Finds intersections between both", "wrong": ["Merges the sets", "Subtracts one set from another", "Removes what they have in common"]}
+]
