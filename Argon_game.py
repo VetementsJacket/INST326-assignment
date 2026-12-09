@@ -93,7 +93,7 @@ class Player:
                 self.difficulty = DIFFICULTIES[current_tier - 1]
                 print(f"Moving back to {self.difficulty}.")
             else:
-                print("Already at the easiest difficulty.")
+                print("Already at the easiest difficulty (aka Rock Bottom).")
 
             self.boss_health = 3
 
@@ -460,5 +460,5 @@ def run_game(question_bank_file):
 
 
 if __name__ == "__main__":
-    bank_file = sys.argv[1] if len(sys.argv) > 1 else "question_bank.json"
+    bank_file = sys.argv[1] if len(sys.argv) > 1 else "question_bank.json-1"
     run_game(bank_file)
